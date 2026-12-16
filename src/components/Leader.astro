@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import perfil from '../assets/paulo-perfil.jpg';
+import { site, whatsappUrl } from '../config/site';
+---
+<section class="leader" id="lider" aria-labelledby="h-lider">
+  <div class="wrap leader-grid">
+    <div>
+      <div class="leader-photo">
+        <Image src={perfil} alt="Paulo Longo Jr. de perfil, com o cordão da APVS" widths={[360, 440, 720, 880]} sizes="(min-width: 900px) 440px, 92vw" loading="lazy" />
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow gold">Conheça o seu Líder Regional</p>
+      <h2 id="h-lider">Um ponto de contato real, do primeiro contato à associação.</h2>
+      <p class="name">{site.leader.name}</p>
+      <p class="role">{site.leader.role} · {site.leader.region}</p>
+      <p>Entender uma proteção para o seu veículo não precisa ser um processo frio. Ao falar com o Líder Regional, você recebe orientação, esclarece dúvidas e é acompanhado durante todo o processo.</p>
+      <ul class="ticks">
+        <li>Orientação personalizada sobre a APVS</li>
+        <li>Resposta às suas dúvidas antes de decidir</li>
+        <li>Acompanhamento durante o processo de associação</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="leader">Chamar no WhatsApp</a>
+        <a class="btn btn-ghost-light" href={site.leader.instagram} target="_blank" rel="noopener noreferrer" data-track="instagram_click" data-location="leader">Ver Instagram {site.leader.instagramHandle}</a>
+      </div>
+    </div>
+  </div>
+</section>

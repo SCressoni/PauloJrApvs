@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import img from '../assets/paulo-parceria.jpg';
+---
+<section class="partners" id="parceiros" aria-labelledby="h-parc">
+  <div class="wrap">
+    <div class="partners-card">
+      <Image src={img} alt="Paulo Longo Jr. trabalhando no notebook" widths={[400, 600, 800]} sizes="(min-width: 900px) 520px, 92vw" loading="lazy" />
+      <div class="partners-body">
+        <p class="eyebrow gold">Para corretores e parceiros</p>
+        <h2 id="h-parc">Corretor? Faça parte do time APVS.</h2>
+        <p style="margin:14px 0 4px">A proteção veicular pode ser uma nova frente de trabalho para quem já atua no mercado e quer ampliar os seus ganhos.</p>
+        <ul class="ticks">
+          <li>Comissionamento na adesão</li>
+          <li>Renda recorrente</li>
+          <li>Premiações e muito mais</li>
+        </ul>
+        <p class="fine">Valores, percentuais e condições da parceria são apresentados no contato direto.</p>
+        <a class="btn btn-gold" href="#cadastro" data-interest="corretor" data-track="cta_click" data-location="partners">Quero ser parceiro</a>
+      </div>
+    </div>
+  </div>
+</section>

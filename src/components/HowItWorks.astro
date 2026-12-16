@@ -1,0 +1,14 @@
+---
+const steps = [
+  ['Peça a sua cotação', 'Preencha o formulário ou fale com o Líder Regional. É sem compromisso.'],
+  ['Receba as opções', 'O consultor explica entrada, mensalidade e condições, por escrito, antes de você assinar.'],
+  ['Finalize a adesão', 'Depois da adesão e das etapas de validação, como a vistoria, você passa a contar com os serviços do plano.'],
+];
+---
+<section aria-labelledby="h-how">
+  <div class="wrap">
+    <p class="eyebrow">Simples assim</p>
+    <h2 id="h-how">Como funciona a sua adesão</h2>
+    <ol class="steps">{steps.map(([t, d]) => (<li><h3>{t}</h3><p>{d}</p></li>))}</ol>
+  </div>
+</section>

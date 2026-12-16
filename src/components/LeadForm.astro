@@ -1,0 +1,196 @@
+---
+import { site, whatsappUrl } from '../config/site';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const ufs = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+const interests = [
+  ['novo_associado', 'Quero ser um novo associado'],
+  ['conhecer', 'Quero conhecer melhor a associação'],
+  ['informacoes', 'Quero receber informações sobre os serviços'],
+  ['falar_lider', 'Quero falar diretamente com o Líder Regional'],
+  ['corretor', 'Sou corretor e quero ser parceiro'],
+];
+---
+<section class="form-section" id="cadastro" aria-labelledby="h-form">
+  <div class="wrap form-grid">
+    <div class="form-intro">
+      <p class="eyebrow gold">Cadastro</p>
+      <h2 id="h-form">Vamos dar o próximo passo?</h2>
+      <p>Preencha os seus dados e receba um contato personalizado para conhecer melhor a associação e as possibilidades de se tornar um associado.</p>
+      <a class="btn btn-wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="form">Prefere falar agora? WhatsApp</a>
+    </div>
+
+    <div class="form-card" id="form-card">
+      <div class="success" id="success" role="status" tabindex="-1">
+        <h3>Cadastro recebido!</h3>
+        <p id="success-msg">Obrigado. Recebemos os seus dados e o Líder Regional {site.leader.firstName} entrará em contato em breve.</p>
+        <ul>
+          <li>Fique atento ao WhatsApp, telefone e e-mail.</li>
+          <li>Tenha à mão os dados do veículo.</li>
+          <li>Tire as dúvidas e decida com calma, sem compromisso.</li>
+        </ul>
+        <a class="btn btn-wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="success">Prefere adiantar pelo WhatsApp?</a>
+      </div>
+
+      <form id="lead-form" novalidate autocomplete="on">
+        <div class="form-banner error" id="form-error" role="alert"></div>
+
+        <div class="field"><label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" autocomplete="name" required minlength="3" maxlength="120" aria-describedby="nome-err" />
+          <p class="err" id="nome-err">Informe o seu nome completo.</p></div>
+
+        <div class="field"><label for="telefone">Celular / WhatsApp (com DDD)</label>
+          <input type="tel" id="telefone" name="telefone" inputmode="tel" autocomplete="tel-national" placeholder="(11) 91234-5678" required aria-describedby="telefone-err" />
+          <p class="err" id="telefone-err">Telefone inválido. Use o DDD, ex.: (11) 91234-5678.</p></div>
+
+        <div class="field"><label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required maxlength="160" aria-describedby="email-err" />
+          <p class="err" id="email-err">Informe um e-mail válido.</p></div>
+
+        <div class="row city">
+          <div class="field"><label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" autocomplete="address-level2" required maxlength="80" aria-describedby="cidade-err" />
+            <p class="err" id="cidade-err">Informe a sua cidade.</p></div>
+          <div class="field"><label for="uf">UF</label>
+            <select id="uf" name="uf" required aria-describedby="uf-err"><option value="">UF</option>{ufs.map((u) => <option value={u}>{u}</option>)}</select>
+            <p class="err" id="uf-err">Escolha a UF.</p></div>
+        </div>
+
+        <fieldset class="field"><legend>Tipo de veículo <span class="opt">(opcional)</span></legend>
+          <div class="pills">
+            {['Carro','Moto','Caminhão','Outro'].map((v) => (<label><input type="radio" name="veiculo" value={v.toLowerCase()} /><span>{v}</span></label>))}
+          </div>
+        </fieldset>
+
+        <fieldset class="field"><legend>Tipo de interesse</legend>
+          <div class="radios">
+            {interests.map(([v, l], i) => (<label><input type="radio" name="interesse" value={v} checked={i === 0} />{l}</label>))}
+          </div>
+        </fieldset>
+
+        <div class="field"><label for="mensagem">Comentários <span class="opt">(opcional)</span></label>
+          <textarea id="mensagem" name="mensagem" maxlength="600"></textarea></div>
+
+        <div class="field has-consent" id="consent-privacy-wrap">
+          <label class="consent"><input type="checkbox" id="consent_privacy" name="consent_privacy" required aria-describedby="consent-err" />
+            <span>Li e estou ciente da <a href="/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o tratamento dos meus dados para que o Líder Regional entre em contato comigo. <strong>(obrigatório)</strong></span></label>
+          <p class="err" id="consent-err">É necessário aceitar a Política de Privacidade para enviar.</p>
+        </div>
+        <label class="consent"><input type="checkbox" id="consent_marketing" name="consent_marketing" />
+          <span>Aceito também receber comunicações comerciais e de marketing. (opcional, pode revogar quando quiser)</span></label>
+
+        <!-- anti-spam: honeypot (campo invisível; humanos não preenchem) -->
+        <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="light"></div>}
+
+        <button class="btn btn-gold" type="submit" id="submit" style="width:100%">QUERO SER CONTACTADO</button>
+        <p class="form-note">Sem compromisso. Você pode pedir a exclusão dos seus dados quando quiser.</p>
+      </form>
+    </div>
+  </div>
+</section>
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  import { track } from '../lib/analytics';
+  import { whatsappUrl, site } from '../config/site';
+
+  const form = document.getElementById('lead-form') as HTMLFormElement;
+  const card = document.getElementById('form-card')!;
+  const banner = document.getElementById('form-error')!;
+  const success = document.getElementById('success')!;
+  const btn = document.getElementById('submit') as HTMLButtonElement;
+  const startedAt = Date.now();
+  let idemKey = crypto.randomUUID();
+  let started = false;
+
+  const q = new URLSearchParams(location.search);
+  const utm: Record<string, string> = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach((k) => { const v = q.get(k); if (v) utm[k] = v.slice(0, 120); });
+
+  // Máscara de telefone (BR)
+  const tel = form.elements.namedItem('telefone') as HTMLInputElement;
+  tel.addEventListener('input', () => {
+    const d = tel.value.replace(/\D/g, '').slice(0, 11);
+    tel.value = d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  });
+
+  form.addEventListener('focusin', () => { if (!started) { started = true; track('form_start'); } }, { once: true });
+
+  // CTA de parceiro pré-seleciona o interesse
+  document.querySelectorAll<HTMLElement>('[data-interest]').forEach((el) =>
+    el.addEventListener('click', () => {
+      const r = form.querySelector<HTMLInputElement>(`input[name=interesse][value=${el.dataset.interest}]`);
+      if (r) r.checked = true;
+    }));
+
+  const setErr = (id: string, bad: boolean) => {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    const wrap = el?.closest('.field');
+    wrap?.classList.toggle('has-error', bad);
+    el?.setAttribute('aria-invalid', String(bad));
+    return bad;
+  };
+
+  function validate() {
+    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+    const digits = v('telefone').replace(/\D/g, '');
+    const checks: [string, boolean][] = [
+      ['nome', v('nome').split(/\s+/).filter(Boolean).length < 2 || v('nome').length < 3],
+      ['telefone', !(digits.length === 11 && digits[2] === '9') && digits.length !== 10],
+      ['email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))],
+      ['cidade', v('cidade').length < 2],
+      ['uf', !v('uf')],
+      ['consent_privacy', !(form.elements.namedItem('consent_privacy') as HTMLInputElement).checked],
+    ];
+    const bad = checks.filter(([id, b]) => setErr(id, b)).map(([id]) => id);
+    return bad;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    banner.classList.remove('show');
+    const bad = validate();
+    if (bad.length) {
+      track('form_error', { fields: bad.join(',') });
+      document.getElementById(bad[0])?.focus();
+      return;
+    }
+    const fd = new FormData(form);
+    const body = {
+      nome: fd.get('nome'), telefone: fd.get('telefone'), email: fd.get('email'),
+      cidade: fd.get('cidade'), uf: fd.get('uf'), veiculo: fd.get('veiculo') || null,
+      interesse: fd.get('interesse'), mensagem: fd.get('mensagem') || '',
+      consent_privacy: fd.get('consent_privacy') === 'on',
+      consent_marketing: fd.get('consent_marketing') === 'on',
+      consent_version: site.consentVersion,
+      website: fd.get('website') || '', // honeypot
+      elapsed_ms: Date.now() - startedAt,
+      turnstile: fd.get('cf-turnstile-response') || '',
+      idempotency_key: idemKey,
+      utm, page: location.pathname, referrer: document.referrer.slice(0, 200),
+    };
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const res = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idemKey }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 422 && data.fields) {
+        Object.keys(data.fields).forEach((f) => setErr(f, true));
+        document.getElementById(Object.keys(data.fields)[0])?.focus();
+        btn.disabled = false; btn.textContent = 'QUERO SER CONTACTADO';
+        return;
+      }
+      if (!res.ok) throw new Error(String(res.status));
+      track('generate_lead', { interest: body.interesse, vehicle: body.veiculo, uf: body.uf, marketing_consent: body.consent_marketing });
+      const first = String(body.nome).split(' ')[0];
+      document.getElementById('success-msg')!.textContent = `Obrigado, ${first}. Recebemos os seus dados e o Líder Regional ${site.leader.firstName} entrará em contato em breve.`;
+      card.classList.add('done'); success.classList.add('show'); success.focus();
+      form.reset();
+    } catch {
+      idemKey = crypto.randomUUID();
+      banner.innerHTML = `Não foi possível enviar agora. Tente novamente em instantes ou <a href="${whatsappUrl()}" target="_blank" rel="noopener">fale pelo WhatsApp</a>.`;
+      banner.classList.add('show');
+      track('form_submit_error');
+      btn.disabled = false; btn.textContent = 'QUERO SER CONTACTADO';
+    }
+  });
+</script>

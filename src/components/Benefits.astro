@@ -1,0 +1,29 @@
+---
+const reasons = [
+  ['Mensalidade pela tabela FIPE', 'O valor depende do veículo, do uso e da cidade, e não de quem conduz. Na cotação você vê tudo, sem compromisso.'],
+  ['Sem análise de perfil', 'Jovens, motoristas de aplicativo e carros com GNV também podem pedir cotação.'],
+  ['Indenização pela tabela FIPE', 'Na indenização integral, em até 90 dias após o envio da documentação, conforme o regulamento.'],
+  ['Sem cota de participação', 'Em roubo, furto, perda total e danos a terceiros, conforme o regulamento.'],
+  ['Assistência 24 horas', 'Reboque, chaveiro, pane, troca de pneu e mais, conforme o plano contratado.'],
+  ['Atendimento próximo', 'Um consultor acompanha cada etapa, da cotação ao pós-adesão.'],
+];
+const covers = ['Roubo', 'Furto', 'Colisão', 'Perda total *', 'Incêndio, inclusive por pane *', 'Fenômenos da natureza', 'Danos a terceiros', 'Reboque 24h', 'Carro reserva *', 'Vidros *', 'Chaveiro', 'Troca de pneu', 'Táxi ou app de transporte'];
+---
+<section id="beneficios" aria-labelledby="h-ben">
+  <div class="wrap">
+    <div class="benefits-head">
+      <p class="eyebrow">Por que fazer parte?</p>
+      <h2 id="h-ben">Seis razões para conhecer a APVS.</h2>
+      <p class="lead">Condições conforme o regulamento da associação, explicadas por escrito antes de assinar.</p>
+    </div>
+    <ol class="reasons">
+      {reasons.map(([t, d]) => (<li><h3>{t}</h3><p>{d}</p></li>))}
+    </ol>
+    <div class="coverage">
+      <h3>O que a proteção pode incluir</h3>
+      <ul class="chips">{covers.map((c) => <li>{c}</li>)}</ul>
+      <p class="fine">* Coberturas, limites e assistências conforme o plano contratado e o regulamento da associação.</p>
+    </div>
+    <p class="center"><a class="btn btn-gold" href="#cadastro" data-track="cta_click" data-location="benefits">Quero ser um associado</a></p>
+  </div>
+</section>

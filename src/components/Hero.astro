@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/paulo-hero.jpg';
+import { site, whatsappUrl } from '../config/site';
+---
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Líder Regional APVS</p>
+      <h1 id="h1">Proteção veicular com quem atende você de perto.</h1>
+      <p class="lead">Conheça a APVS, associação de proteção veicular no mercado desde 2008, e conte com um ponto de contato dedicado para tirar dúvidas e acompanhar o seu processo.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#cadastro" data-track="cta_click" data-location="hero">Quero ser um associado</a>
+        <a class="btn btn-ghost" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="hero">Fale comigo</a>
+      </div>
+      <ul class="trust">
+        <li><strong>No mercado desde 2008</strong>Associação de proteção veicular</li>
+        <li><strong>Assistência 24h</strong>7 dias por semana, conforme o plano</li>
+        <li><strong>Mais de 280 mil</strong>associados</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <Image src={hero} alt="Paulo Longo Jr., Líder Regional APVS" widths={[360, 460, 720, 920]} sizes="(min-width: 900px) 460px, 92vw" loading="eager" fetchpriority="high" quality={80} />
+      <div class="tag">
+        <small>Seu ponto de contato</small>
+        <strong>{site.leader.name}</strong>
+        <span>{site.leader.role} · {site.leader.region}</span>
+      </div>
+    </div>
+  </div>
+</section>

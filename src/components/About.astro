@@ -1,0 +1,27 @@
+---
+import { site } from '../config/site';
+---
+<section class="about" id="associacao" aria-labelledby="h-assoc">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">A associação</p>
+      <h2 id="h-assoc">O que é proteção veicular?</h2>
+      <p class="lead" style="margin-top:18px">É uma forma de proteger carro, moto ou caminhão por meio de uma associação. Os associados dividem entre si os custos dos eventos previstos no grupo, como roubo, furto, colisão e perda total. Esse modelo chama-se mutualismo, ou rateio.</p>
+      <p class="notice">Proteção veicular não é seguro: são produtos diferentes, com regras próprias.</p>
+      <div class="stats">
+        {site.stats.map((s) => (<div class="stat"><b>{s.value}</b><span>{s.label}</span></div>))}
+      </div>
+    </div>
+    <div>
+      <table class="compare">
+        <caption>Seguro e proteção veicular, lado a lado</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Seguro</th><th scope="col">Proteção veicular</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Quem oferece</th><td>Seguradora</td><td>Associação sem fins lucrativos</td></tr>
+          <tr><th scope="row">Como funciona</th><td>Paga um prêmio e a seguradora assume o risco</td><td>Os associados dividem os custos (rateio)</td></tr>
+          <tr><th scope="row">Regras</th><td>Apólice e normas da SUSEP</td><td>Regulamento da associação</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
