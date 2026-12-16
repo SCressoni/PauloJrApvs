@@ -29,6 +29,8 @@ import StickyBar from '../components/StickyBar.astro';
   <Footer />
   <StickyBar />
   <script>
+    import { initMotion } from '../lib/motion';
+    initMotion();
     import { track } from '../lib/analytics';
     document.addEventListener('click', (e) => {
       const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');

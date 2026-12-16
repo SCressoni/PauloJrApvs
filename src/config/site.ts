@@ -32,9 +32,15 @@ export const site = {
   },
   // Números institucionais. CONFIRMAR todos no site oficial / com a APVS antes de publicar.
   stats: [
-    { value: '2008', label: 'no mercado desde' },
-    { value: '+280 mil', label: 'associados' },
-    { value: '+300', label: 'regionais pelo Brasil' },
+    { value: '2008', label: 'no mercado', from: 1990, to: 2008, prefix: '', suffix: '' },
+    { value: '+280 mil', label: 'associados', from: 0, to: 280, prefix: '+', suffix: ' mil' },
+    { value: '+300', label: 'regionais', from: 0, to: 300, prefix: '+', suffix: '' },
+  ],
+  // CONFIRMAR cada item antes de publicar
+  credibility: [
+    'Mais de 280 mil associados',
+    'Mais de 300 regionais pelo Brasil',
+    'Regulamento por escrito, entregue antes de assinar',
   ],
   consentVersion: '2026-12-v1',
 } as const;

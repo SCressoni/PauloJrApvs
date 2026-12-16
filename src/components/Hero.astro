@@ -5,8 +5,8 @@ import { site, whatsappUrl } from '../config/site';
 ---
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Líder Regional APVS</p>
+    <div data-hero-text>
+      <p class="eyebrow"><span class="m">Proteção veicular · carro, moto e caminhão</span><span class="d">Líder Regional APVS</span></p>
       <h1 id="h1">Proteção veicular com quem atende você de perto.</h1>
       <p class="lead">Conheça a APVS, associação de proteção veicular no mercado desde 2008, e conte com um ponto de contato dedicado para tirar dúvidas e acompanhar o seu processo.</p>
       <div class="cta-row">
@@ -14,18 +14,18 @@ import { site, whatsappUrl } from '../config/site';
         <a class="btn btn-ghost" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="hero">Fale comigo</a>
       </div>
       <ul class="trust">
-        <li><strong>No mercado desde 2008</strong>Associação de proteção veicular</li>
-        <li><strong>Assistência 24h</strong>7 dias por semana, conforme o plano</li>
-        <li><strong>Mais de 280 mil</strong>associados</li>
+        <li>No mercado desde 2008</li>
+        <li>Assistência 24h, 7 dias por semana</li>
+        <li>Mais de 280 mil associados</li>
       </ul>
     </div>
-    <div class="hero-card">
-      <Image src={hero} alt="Paulo Longo Jr., Líder Regional APVS" widths={[360, 460, 720, 920]} sizes="(min-width: 900px) 460px, 92vw" loading="eager" fetchpriority="high" quality={80} />
-      <div class="tag">
-        <small>Seu ponto de contato</small>
-        <strong>{site.leader.name}</strong>
-        <span>{site.leader.role} · {site.leader.region}</span>
-      </div>
+    <ul class="hero-stats" data-hero-stats>
+      {site.stats.map((s) => (<li><b data-count data-from={s.from} data-to={s.to} data-prefix={s.prefix} data-suffix={s.suffix}>{s.value}</b><span>{s.label}</span></li>))}
+    </ul>
+    <div class="hero-card" data-hero-card>
+      <Image src={hero} alt="Paulo Longo Jr. com o cordão da APVS" widths={[360, 460, 720, 920]} sizes="(min-width: 900px) 432px, 92vw" loading="eager" fetchpriority="high" quality={80} />
+      <div class="cap-m"><small>Seu ponto de contato</small><strong>Orientação e acompanhamento, do início ao fim</strong></div>
+      <div class="cap-d"><small>Seu ponto de contato</small><strong>{site.leader.name}</strong><span>{site.leader.role} · {site.leader.region}</span></div>
     </div>
   </div>
 </section>

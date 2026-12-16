@@ -8,7 +8,7 @@ import { site } from '../config/site';
   <div class="wrap">
     <a class="brand" href={withBase("/")} aria-label="APVS, página inicial">
       <Image src={logo} alt="Escudo APVS" width={40} loading="eager" />
-      <span>{site.shortName}</span>
+      <span>{site.leader.name}<small>{site.shortName}</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#associacao">A associação</a>
@@ -17,5 +17,14 @@ import { site } from '../config/site';
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn btn-gold" href="#cadastro" data-track="cta_click" data-location="header">Quero ser um associado</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+    <a href="#associacao">A associação</a><a href="#beneficios">Benefícios</a><a href="#lider">Líder Regional</a><a href="#duvidas">Dúvidas</a><a href="#cadastro">Quero ser um associado</a>
+  </nav>
+  <script>
+    const b = document.getElementById('menu-btn')!, m = document.getElementById('mobile-menu')!;
+    b.addEventListener('click', () => { const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); });
+    m.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }));
+  </script>
 </header>

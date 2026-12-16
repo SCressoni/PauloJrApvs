@@ -14,15 +14,16 @@ const interests = [
 ---
 <section class="form-section" id="cadastro" aria-labelledby="h-form">
   <div class="wrap form-grid">
-    <div class="form-intro">
+    <div class="form-intro" data-reveal>
       <p class="eyebrow gold">Cadastro</p>
       <h2 id="h-form">Vamos dar o próximo passo?</h2>
       <p>Preencha os seus dados e receba um contato personalizado para conhecer melhor a associação e as possibilidades de se tornar um associado.</p>
       <a class="btn btn-wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="form">Prefere falar agora? WhatsApp</a>
     </div>
 
-    <div class="form-card" id="form-card">
+    <div class="form-card" id="form-card" data-reveal>
       <div class="success" id="success" role="status" tabindex="-1">
+        <svg class="check" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke="#14783C" stroke-width="4"/><path id="check-path" d="M19 33l9 9 17-19" stroke="#14783C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <h3>Cadastro recebido!</h3>
         <p id="success-msg">Obrigado. Recebemos os seus dados e o Líder Regional {site.leader.firstName} entrará em contato em breve.</p>
         <ul>
@@ -186,6 +187,7 @@ const interests = [
       const first = String(body.nome).split(' ')[0];
       document.getElementById('success-msg')!.textContent = `Obrigado, ${first}. Recebemos os seus dados e o Líder Regional ${site.leader.firstName} entrará em contato em breve.`;
       card.classList.add('done'); success.classList.add('show'); success.focus();
+      import('motion').then(({ animate }) => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { animate('#check-path', { strokeDasharray: [0, 40], strokeDashoffset: 0 } as any, { duration: 0.1 }); animate(success, { opacity: [0, 1], transform: ['translateY(12px)', 'translateY(0)'] }, { duration: 0.5 }); } });
       form.reset();
     } catch {
       idemKey = crypto.randomUUID();

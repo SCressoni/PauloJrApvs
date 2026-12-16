@@ -6,12 +6,12 @@ import { site, whatsappUrl } from '../config/site';
 <section class="leader" id="lider" aria-labelledby="h-lider">
   <div class="wrap leader-grid">
     <div>
-      <div class="leader-photo">
-        <Image src={perfil} alt="Paulo Longo Jr. de perfil, com o cordão da APVS" widths={[360, 440, 720, 880]} sizes="(min-width: 900px) 440px, 92vw" loading="lazy" />
+      <div class="leader-photo" data-reveal>
+        <Image src={perfil} alt="Paulo Longo Jr. de perfil, com o cordão da APVS" widths={[360, 440, 720, 880]} sizes="(min-width: 900px) 440px, 92vw" loading="lazy" /><span class="badge">Líder Regional APVS</span>
       </div>
     </div>
-    <div>
-      <p class="eyebrow gold">Conheça o seu Líder Regional</p>
+    <div data-reveal>
+      <p class="eyebrow">Conheça o seu Líder Regional</p>
       <h2 id="h-lider">Um ponto de contato real, do primeiro contato à associação.</h2>
       <p class="name">{site.leader.name}</p>
       <p class="role">{site.leader.role} · {site.leader.region}</p>
@@ -23,7 +23,7 @@ import { site, whatsappUrl } from '../config/site';
       </ul>
       <div class="cta-row">
         <a class="btn btn-wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="leader">Chamar no WhatsApp</a>
-        <a class="btn btn-ghost-light" href={site.leader.instagram} target="_blank" rel="noopener noreferrer" data-track="instagram_click" data-location="leader">Ver Instagram {site.leader.instagramHandle}</a>
+        <a class="btn btn-ghost" href={site.leader.instagram} target="_blank" rel="noopener noreferrer" data-track="instagram_click" data-location="leader">Ver Instagram {site.leader.instagramHandle}</a>
       </div>
     </div>
   </div>
