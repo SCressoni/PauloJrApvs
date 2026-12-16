@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { withBase } from "../lib/url";
+import { site } from "../config/site";
+---
+<Layout title="Aviso legal | Líder Regional APVS" description="Quem mantém esta página, natureza da proteção veicular e informações legais." path="/aviso-legal/" noindex>
+  <main class="wrap doc" id="conteudo">
+    <p><a href={withBase("/")}>← Voltar</a></p>
+    <h1>Aviso legal</h1>
+    <p class="updated">Rascunho para revisão jurídica. Atualizado em dezembro de 2026.</p>
+    <h2>Quem mantém esta página</h2>
+    <p>Esta página pertence a {site.legal.companyName} (CNPJ {site.legal.cnpj}), consultoria regional autorizada pela APVS. <strong>Não é o site oficial da associação</strong>, que está em <a href={site.officialSite} rel="noopener noreferrer" target="_blank">apvs.org.br</a>.</p>
+    <p>Responsável: {site.leader.name}, {site.leader.role}. Contato: {site.legal.email} · {site.whatsapp.display}.</p>
+    <h2>Natureza da proteção veicular</h2>
+    <p>A proteção veicular é associativa e funciona por rateio (mutualismo) entre os associados. <strong>Não é seguro</strong> e não é oferecida por uma seguradora. Não há apólice nem prêmio.</p>
+    <h2>Coberturas, valores e condições</h2>
+    <p>Coberturas, assistências, limites, carências, valores, taxas e regras de cancelamento seguem o regulamento da associação, que deve ser lido antes da adesão e está disponível mediante solicitação. As informações desta página são resumos e não substituem o regulamento.</p>
+    <h2>Cadastro e contato</h2>
+    <p>Enviar o formulário é um pedido de contato e não gera contratação. Veja a <a href={withBase("/politica-de-privacidade/")}>Política de Privacidade</a> e os <a href={withBase("/termos/")}>Termos de uso</a>.</p>
+    <h2>Marcas</h2>
+    <p>APVS e seus sinais distintivos pertencem aos respectivos titulares.</p>
+  </main>
+</Layout>

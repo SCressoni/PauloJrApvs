@@ -7,7 +7,16 @@ const reasons = [
   ['Assistência 24 horas', 'Reboque, chaveiro, pane, troca de pneu e mais, conforme o plano contratado.'],
   ['Atendimento próximo', 'Um consultor acompanha cada etapa, da cotação ao pós-adesão.'],
 ];
-const covers = ['Roubo', 'Furto', 'Colisão', 'Perda total *', 'Incêndio, inclusive por pane *', 'Fenômenos da natureza', 'Danos a terceiros', 'Reboque 24h', 'Carro reserva *', 'Vidros *', 'Chaveiro', 'Troca de pneu', 'Táxi ou app de transporte'];
+const ic = {
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.300-6.300a4 4 0 0 0 5.400-5.400l-2.700 2.700-2.300-.7-.7-2.300z"/>',
+  car: '<path d="M5 16l1.500-5.500A2 2 0 0 1 8.400 9h7.200a2 2 0 0 1 1.900 1.500L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.500"/><circle cx="7.500" cy="18" r=".6"/><circle cx="16.500" cy="18" r=".6"/>',
+};
+const groups = [
+  { icon: 'shield', title: 'Proteção do veículo', items: ['Roubo', 'Furto', 'Colisão', 'Perda total *', 'Incêndio, inclusive por pane *', 'Fenômenos da natureza', 'Danos a terceiros'] },
+  { icon: 'tool', title: 'Assistência 24 horas', items: ['Reboque 24h', 'Chaveiro', 'Troca de pneu', 'Pane'] },
+  { icon: 'car', title: 'Conforto e extras', items: ['Carro reserva *', 'Vidros *', 'Táxi ou app de transporte'] },
+];
 ---
 <section id="beneficios" aria-labelledby="h-ben">
   <div class="wrap">
@@ -21,7 +30,14 @@ const covers = ['Roubo', 'Furto', 'Colisão', 'Perda total *', 'Incêndio, inclu
     </ol>
     <div class="coverage" data-reveal>
       <h3>O que a proteção pode incluir</h3>
-      <ul class="chips">{covers.map((c) => <li>{c}</li>)}</ul>
+      <div class="cov-grid" data-stagger>
+        {groups.map((g) => (
+          <article class="cov-card">
+            <div class="cov-head"><span class="cov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic[g.icon]} /></span><h4>{g.title}</h4></div>
+            <ul class="cov-list">{g.items.map((c) => <li>{c}</li>)}</ul>
+          </article>
+        ))}
+      </div>
       <p class="fine">* Coberturas, limites e assistências conforme o plano contratado e o regulamento da associação.</p>
     </div>
     <p class="center"><a class="btn btn-blue" href="#cadastro" data-track="cta_click" data-location="benefits">Quero ser um associado</a></p>

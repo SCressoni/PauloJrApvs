@@ -276,3 +276,25 @@ details p { padding: 0 22px 22px; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .btn-gold::after, .sticky-bar .btn-wa { animation: none; } }
 .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--gold); z-index: 70; }
 .success .check { width: 64px; height: 64px; margin: 0 auto 14px; display: block; }
+
+/* Botões em linha: espaço entre eles; no celular ocupam a largura toda */
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 599px) { .cta-row .btn { width: 100%; } }
+
+/* Coberturas agrupadas */
+.cov-grid { display: grid; gap: 16px; margin-bottom: 18px; }
+@media (min-width: 800px) { .cov-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+.cov-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.cov-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cov-head h4 { margin: 0; font: 600 17px/1.25 var(--sans); color: var(--ink); }
+.cov-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #eef3fb; color: var(--blue); }
+.cov-icon svg { width: 24px; height: 24px; }
+.cov-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cov-list li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #efece4; font-size: 15.5px; color: var(--ink); }
+.cov-list li:first-child { border-top: 0; }
+.cov-list li::before { content: ''; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat; }
+@media (min-width: 800px) { .cov-card:first-child .cov-list { grid-template-columns: 1fr 1fr; column-gap: 24px; } .cov-card:first-child .cov-list li:nth-child(2) { border-top: 0; } }
+
+/* Rodapé enxuto */
+.footer-note { border-top: 1px solid #1d2c44; padding-top: 22px; font-size: 14px; max-width: 760px; }
+.footer-note a { color: #fff; }

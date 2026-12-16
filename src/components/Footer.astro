@@ -13,16 +13,14 @@ import { site, whatsappUrl } from '../config/site';
         <li><a href={site.officialSite} target="_blank" rel="noopener noreferrer">Site oficial da APVS</a></li>
         <li><a href={site.leader.instagram} target="_blank" rel="noopener noreferrer">Instagram {site.leader.instagramHandle}</a></li>
         <li><a href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="footer">WhatsApp</a></li>
+        <li><a href={withBase("/aviso-legal/")}>Aviso legal</a></li>
         <li><a href={withBase("/politica-de-privacidade/")}>Política de Privacidade</a></li>
         <li><a href={withBase("/termos/")}>Termos de uso</a></li>
       </ul>
     </div>
-    <div class="legal">
-      <b>AVISO LEGAL</b>
-      <p>Esta página pertence a {site.legal.companyName} (CNPJ {site.legal.cnpj}), consultoria regional autorizada pela APVS. Não é o site oficial da associação (<a href={site.officialSite} rel="noopener noreferrer" target="_blank">apvs.org.br</a>).</p>
-      <p>Responsável: {site.leader.name} · {site.legal.email} · {site.whatsapp.display}</p>
-      <p>A proteção veicular é associativa e funciona por rateio entre os associados. Não é seguro. Coberturas, valores e condições seguem o regulamento da associação, disponível mediante solicitação.</p>
-      <p>© {site.legal.year} {site.legal.companyName}. APVS é marca dos seus titulares.</p>
+    <div class="footer-note">
+      <p>Página mantida por consultoria regional autorizada pela APVS. Não é o site oficial da associação. Proteção veicular não é seguro. <a href={withBase("/aviso-legal/")}>Ver aviso legal completo</a></p>
+      <p style="margin-top:10px">© {site.legal.year} {site.legal.companyName}</p>
     </div>
   </div>
 </footer>
