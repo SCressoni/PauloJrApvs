@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/url';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/fraunces';
 import '../styles/global.css';
@@ -15,16 +16,16 @@ const { title, description = site.description, path = '/', noindex = false, json
 
 const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === 'true';
 const robots = allowIndexing && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
-const canonical = new URL(path, Astro.site).href;
-const ogImage = new URL('/og-image.jpg', Astro.site).href;
+const canonical = new URL(withBase(path), Astro.site).href;
+const ogImage = new URL(withBase('/og-image.jpg'), Astro.site).href;
 const gtm = import.meta.env.PUBLIC_GTM_ID;
 const ga4 = import.meta.env.PUBLIC_GA4_ID;
 
 const graph = [
   {
     '@type': 'WebSite',
-    '@id': `${new URL('/', Astro.site).href}#website`,
-    url: new URL('/', Astro.site).href,
+    '@id': `${new URL(withBase('/'), Astro.site).href}#website`,
+    url: new URL(withBase('/'), Astro.site).href,
     name: site.name,
     inLanguage: 'pt-BR',
   },
@@ -34,14 +35,14 @@ const graph = [
     url: canonical,
     name: title,
     description,
-    isPartOf: { '@id': `${new URL('/', Astro.site).href}#website` },
-    about: { '@id': `${new URL('/', Astro.site).href}#leader` },
+    isPartOf: { '@id': `${new URL(withBase('/'), Astro.site).href}#website` },
+    about: { '@id': `${new URL(withBase('/'), Astro.site).href}#leader` },
     primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
     inLanguage: 'pt-BR',
   },
   {
     '@type': 'Person',
-    '@id': `${new URL('/', Astro.site).href}#leader`,
+    '@id': `${new URL(withBase('/'), Astro.site).href}#leader`,
     name: site.leader.name,
     jobTitle: site.leader.role,
     sameAs: [site.leader.instagram],
@@ -67,9 +68,9 @@ const graph = [
     <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0B1A2E" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="icon" href={withBase("/favicon.png")} type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={site.locale} />

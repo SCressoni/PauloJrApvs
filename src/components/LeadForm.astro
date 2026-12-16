@@ -1,5 +1,7 @@
 ---
+import { withBase } from '../lib/url';
 import { site, whatsappUrl } from '../config/site';
+const endpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT || withBase('/api/leads');
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const ufs = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 const interests = [
@@ -31,7 +33,7 @@ const interests = [
         <a class="btn btn-wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="success">Prefere adiantar pelo WhatsApp?</a>
       </div>
 
-      <form id="lead-form" novalidate autocomplete="on">
+      <form id="lead-form" data-endpoint={endpoint} novalidate autocomplete="on">
         <div class="form-banner error" id="form-error" role="alert"></div>
 
         <div class="field"><label for="nome">Nome completo</label>
@@ -72,7 +74,7 @@ const interests = [
 
         <div class="field has-consent" id="consent-privacy-wrap">
           <label class="consent"><input type="checkbox" id="consent_privacy" name="consent_privacy" required aria-describedby="consent-err" />
-            <span>Li e estou ciente da <a href="/politica-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o tratamento dos meus dados para que o Líder Regional entre em contato comigo. <strong>(obrigatório)</strong></span></label>
+            <span>Li e estou ciente da <a href={withBase("/politica-de-privacidade/")} target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o tratamento dos meus dados para que o Líder Regional entre em contato comigo. <strong>(obrigatório)</strong></span></label>
           <p class="err" id="consent-err">É necessário aceitar a Política de Privacidade para enviar.</p>
         </div>
         <label class="consent"><input type="checkbox" id="consent_marketing" name="consent_marketing" />
@@ -171,7 +173,7 @@ const interests = [
     };
     btn.disabled = true; btn.textContent = 'Enviando…';
     try {
-      const res = await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idemKey }, body: JSON.stringify(body) });
+      const res = await fetch(form.dataset.endpoint!, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idemKey }, body: JSON.stringify(body) });
       const data = await res.json().catch(() => ({}));
       if (res.status === 422 && data.fields) {
         Object.keys(data.fields).forEach((f) => setErr(f, true));

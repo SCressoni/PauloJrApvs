@@ -1,10 +1,11 @@
 ---
+import { withBase } from '../lib/url';
 import Layout from "../layouts/Layout.astro";
 import { site } from "../config/site";
 ---
 <Layout title="Política de Privacidade | Líder Regional APVS" description="Como tratamos os dados pessoais informados no formulário desta página." path="/politica-de-privacidade/" noindex>
   <main class="wrap doc" id="conteudo">
-    <p><a href="/">← Voltar</a></p>
+    <p><a href={withBase("/")}>← Voltar</a></p>
     <h1>Política de Privacidade</h1>
     <p class="updated">Rascunho para revisão jurídica. Atualizada em dezembro de 2026.</p>
     <p>Esta página pertence a {site.legal.companyName} (CNPJ {site.legal.cnpj}), consultoria regional autorizada pela APVS, responsável pelo tratamento dos dados descritos abaixo (Lei Geral de Proteção de Dados, Lei 13.709/2018).</p>

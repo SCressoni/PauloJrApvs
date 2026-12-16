@@ -1,10 +1,11 @@
 ---
+import { withBase } from '../lib/url';
 import Layout from "../layouts/Layout.astro";
 import { site } from "../config/site";
 ---
 <Layout title="Termos de uso | Líder Regional APVS" description="Termos de uso desta página." path="/termos/" noindex>
   <main class="wrap doc" id="conteudo">
-    <p><a href="/">← Voltar</a></p>
+    <p><a href={withBase("/")}>← Voltar</a></p>
     <h1>Termos de uso</h1>
     <p class="updated">Rascunho para revisão jurídica. Atualizado em dezembro de 2026.</p>
     <p>Esta página pertence a {site.legal.companyName} (CNPJ {site.legal.cnpj}), consultoria regional autorizada pela APVS. Não é o site oficial da associação.</p>

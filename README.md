@@ -31,3 +31,8 @@ Rate limit e idempotência em memória valem por instância; com várias instân
 
 ## Antes de publicar
 Região, WhatsApp, cargo (Líder Regional x Regional Executivo), razão social, CNPJ e e-mail; confirmar números (desde 2008, +280 mil, +300 regionais) e regras (indenização em 90 dias, sem cota) no regulamento oficial; revisão jurídica das páginas de privacidade e termos; autorização da APVS para uso da marca; logotipo em maior resolução.
+
+## Demonstração no GitHub Pages
+A pasta `docs/` é o build estático publicado em https://scressoni.github.io/PauloJrApvs/ (Settings > Pages > Branch `main`, pasta `/docs`). Foi gerada com:
+`PUBLIC_SITE_URL=https://scressoni.github.io PUBLIC_BASE=/PauloJrApvs npm run build && cp -r dist/client docs`
+No Pages não existe servidor: o formulário só funciona com `PUBLIC_LEADS_ENDPOINT` apontando para uma API externa, ou na hospedagem Node (`/api/leads`).

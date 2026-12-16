@@ -1,11 +1,12 @@
 ---
+import { withBase } from '../lib/url';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-apvs.png';
 import { site } from '../config/site';
 ---
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="APVS, página inicial">
+    <a class="brand" href={withBase("/")} aria-label="APVS, página inicial">
       <Image src={logo} alt="Escudo APVS" width={40} loading="eager" />
       <span>{site.shortName}</span>
     </a>
