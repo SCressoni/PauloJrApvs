@@ -13,19 +13,24 @@ import { site, whatsappUrl } from '../config/site';
         <a class="btn btn-gold" href="#cadastro" data-track="cta_click" data-location="hero">Quero ser um associado</a>
         <a class="btn btn-ghost" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp_click" data-location="hero">Fale comigo</a>
       </div>
-      <ul class="trust">
-        <li>No mercado desde 2008</li>
-        <li>Assistência 24h, 7 dias por semana</li>
-        <li>Mais de 280 mil associados</li>
-      </ul>
     </div>
     <ul class="hero-stats" data-hero-stats>
       {site.stats.map((s) => (<li><b data-count data-from={s.from} data-to={s.to} data-prefix={s.prefix} data-suffix={s.suffix}>{s.value}</b><span>{s.label}</span></li>))}
     </ul>
-    <div class="hero-card" data-hero-card>
-      <Image src={hero} alt="Paulo Longo Jr. com o cordão da APVS" widths={[360, 460, 720, 920]} sizes="(min-width: 900px) 432px, 92vw" loading="eager" fetchpriority="high" quality={80} />
-      <div class="cap-m"><small>Seu ponto de contato</small><strong>Orientação e acompanhamento, do início ao fim</strong></div>
-      <div class="cap-d"><small>Seu ponto de contato</small><strong>{site.leader.name}</strong><span>{site.leader.role} · {site.leader.region}</span></div>
+    <div class="hero-photo" data-hero-card>
+      <div class="hp-glow" aria-hidden="true"></div>
+      <Image src={hero} alt="Paulo Longo Jr., Líder Regional APVS, com o cordão da associação" widths={[400, 560, 800, 1100]} sizes="(min-width: 900px) 560px, 92vw" loading="eager" fetchpriority="high" quality={82} />
+      <div class="hp-badge b1" data-float><b>Desde 2008</b><span>no mercado</span></div>
+      <div class="hp-badge b2" data-float><b>24h</b><span>assistência, conforme o plano</span></div>
+      <div class="hp-plate"><small>Seu ponto de contato</small><strong>{site.leader.name}</strong><span>{site.leader.role} · {site.leader.region}</span></div>
     </div>
   </div>
 </section>
+<div class="strip" aria-label="A APVS em números">
+  <div class="wrap">
+    <ul>
+      {site.stats.map((s) => (<li><b data-count data-from={s.from} data-to={s.to} data-prefix={s.prefix} data-suffix={s.suffix}>{s.value}</b><span>{s.label}</span></li>))}
+      <li><b>24h</b><span>assistência, conforme o plano</span></li>
+    </ul>
+  </div>
+</div>

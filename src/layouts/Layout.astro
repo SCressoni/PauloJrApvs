@@ -89,7 +89,7 @@ const graph = [
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />}
 
-    <script is:inline>window.dataLayer = window.dataLayer || []; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
+    <script is:inline>try{history.scrollRestoration="manual";}catch(e){}addEventListener("load",function(){setTimeout(function(){if(location.hash){history.replaceState(null,"",location.pathname+location.search);}scrollTo(0,0);},0);});addEventListener("pageshow",function(){if(location.hash){history.replaceState(null,"",location.pathname+location.search);}scrollTo(0,0);});window.dataLayer = window.dataLayer || []; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("js");</script>
     {gtm && (
       <script is:inline define:vars={{ gtm }}>
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);

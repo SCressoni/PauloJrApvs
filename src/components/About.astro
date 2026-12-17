@@ -4,25 +4,27 @@ import logo from '../assets/logo-apvs.png';
 import { site } from '../config/site';
 ---
 <section class="about" id="associacao" aria-labelledby="h-assoc">
-  <div class="wrap about-grid">
-    <div data-reveal>
-      <p class="eyebrow">A associação</p>
-      <h2 id="h-assoc">O que é proteção veicular?</h2>
-      <p class="lead" style="margin-top:18px">É uma forma de proteger carro, moto ou caminhão por meio de uma associação. Os associados dividem entre si os custos dos eventos previstos no grupo, como roubo, furto, colisão e perda total. Esse modelo chama-se mutualismo, ou rateio.</p>
-      <p class="notice">Proteção veicular não é seguro: são produtos diferentes, com regras próprias.</p>
+  <div class="wrap">
+    <div class="about-top">
+      <div data-reveal>
+        <p class="eyebrow">A associação</p>
+        <h2 id="h-assoc">O que é proteção veicular?</h2>
+        <p class="lead">É uma forma de proteger carro, moto ou caminhão por meio de uma associação. Os associados dividem entre si os custos dos eventos previstos no grupo, como roubo, furto, colisão e perda total. Esse modelo chama-se mutualismo, ou rateio.</p>
+        <p class="notice">Proteção veicular não é seguro: são produtos diferentes, com regras próprias.</p>
+      </div>
       <div class="legacy" data-reveal>
         <div class="legacy-head"><Image src={logo} alt="" width={58} loading="lazy" /><div><b>Desde 2008</b><span>Uma associação com história</span></div></div>
         <ul>{site.credibility.map((c) => <li>{c}</li>)}</ul>
       </div>
     </div>
-    <div>
-      <table class="compare" data-reveal>
-        <caption>Seguro e proteção veicular, lado a lado</caption>
-        <thead><tr><th scope="col"></th><th scope="col">Seguro</th><th scope="col">Proteção veicular</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Quem oferece</th><td>Seguradora</td><td>Associação sem fins lucrativos</td></tr>
-          <tr><th scope="row">Como funciona</th><td>Paga um prêmio e a seguradora assume o risco</td><td>Os associados dividem os custos (rateio)</td></tr>
-          <tr><th scope="row">Regras</th><td>Apólice e normas da SUSEP</td><td>Regulamento da associação</td></tr>
+    <div class="versus" data-reveal>
+      <div class="versus-head"><h3>Seguro e proteção veicular, lado a lado</h3><p>As diferenças principais, em poucas linhas.</p></div>
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="sr-only">Aspecto</span></th><th scope="col">Seguro</th><th scope="col">Proteção veicular</th></tr></thead>
+        <tbody data-stagger>
+          <tr><th scope="row">Quem oferece</th><td data-label="Seguro">Seguradora</td><td data-label="Proteção veicular">Associação sem fins lucrativos</td></tr>
+          <tr><th scope="row">Como funciona</th><td data-label="Seguro">Paga um prêmio e a seguradora assume o risco</td><td data-label="Proteção veicular">Os associados dividem os custos (rateio)</td></tr>
+          <tr><th scope="row">Regras</th><td data-label="Seguro">Apólice e normas da SUSEP</td><td data-label="Proteção veicular">Regulamento da associação</td></tr>
         </tbody>
       </table>
     </div>
